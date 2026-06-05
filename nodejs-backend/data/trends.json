@@ -1,0 +1,290 @@
+[
+  {
+    "disease": "Gastroenteritis",
+    "region": "Kazangarare",
+    "timestamp": "2026-06-02T07:20:47.265Z",
+    "severity": "Medium"
+  },
+  {
+    "disease": "Malaria",
+    "region": "Kazangarare",
+    "timestamp": "2026-05-28T07:20:47.275Z",
+    "severity": "High"
+  },
+  {
+    "disease": "Malaria",
+    "region": "Kebvunde",
+    "timestamp": "2026-05-24T07:20:47.275Z",
+    "severity": "High"
+  },
+  {
+    "disease": "Malaria",
+    "region": "Chitindiva",
+    "timestamp": "2026-05-31T07:20:47.275Z",
+    "severity": "High"
+  },
+  {
+    "disease": "Gastroenteritis",
+    "region": "Chitindiva",
+    "timestamp": "2026-05-27T07:20:47.275Z",
+    "severity": "Medium"
+  },
+  {
+    "disease": "Common Cold",
+    "region": "Magunje",
+    "timestamp": "2026-05-24T07:20:47.275Z",
+    "severity": "Low"
+  },
+  {
+    "disease": "Malaria",
+    "region": "Kazangarare",
+    "timestamp": "2026-05-30T07:20:47.275Z",
+    "severity": "High"
+  },
+  {
+    "disease": "Malaria",
+    "region": "Mwami",
+    "timestamp": "2026-06-02T07:20:47.275Z",
+    "severity": "High"
+  },
+  {
+    "disease": "Common Cold",
+    "region": "Kazangarare",
+    "timestamp": "2026-06-02T07:20:47.275Z",
+    "severity": "Low"
+  },
+  {
+    "disease": "Malaria",
+    "region": "Kazangarare",
+    "timestamp": "2026-06-01T07:20:47.275Z",
+    "severity": "High"
+  },
+  {
+    "disease": "Malaria",
+    "region": "Karoi",
+    "timestamp": "2026-06-04T07:20:47.275Z",
+    "severity": "High"
+  },
+  {
+    "disease": "Gastroenteritis",
+    "region": "Kazangarare",
+    "timestamp": "2026-05-24T07:20:47.275Z",
+    "severity": "Medium"
+  },
+  {
+    "disease": "Typhoid",
+    "region": "Mwami",
+    "timestamp": "2026-05-28T07:20:47.275Z",
+    "severity": "High"
+  },
+  {
+    "disease": "Malaria",
+    "region": "Karoi",
+    "timestamp": "2026-06-05T07:20:47.275Z",
+    "severity": "High"
+  },
+  {
+    "disease": "Bronchial Asthma",
+    "region": "Chitindiva",
+    "timestamp": "2026-06-04T07:20:47.275Z",
+    "severity": "High"
+  },
+  {
+    "disease": "Common Cold",
+    "region": "Karoi",
+    "timestamp": "2026-06-04T07:20:47.275Z",
+    "severity": "Low"
+  },
+  {
+    "disease": "Typhoid",
+    "region": "Kebvunde",
+    "timestamp": "2026-06-01T07:20:47.275Z",
+    "severity": "High"
+  },
+  {
+    "disease": "Fungal infection",
+    "region": "Karoi",
+    "timestamp": "2026-05-26T07:20:47.275Z",
+    "severity": "Low"
+  },
+  {
+    "disease": "Bronchial Asthma",
+    "region": "Mwami",
+    "timestamp": "2026-05-23T07:20:47.275Z",
+    "severity": "High"
+  },
+  {
+    "disease": "Malaria",
+    "region": "Chitindiva",
+    "timestamp": "2026-05-26T07:20:47.275Z",
+    "severity": "High"
+  },
+  {
+    "disease": "Fungal infection",
+    "region": "Kebvunde",
+    "timestamp": "2026-06-04T07:20:47.275Z",
+    "severity": "Low"
+  },
+  {
+    "disease": "Bronchial Asthma",
+    "region": "Kebvunde",
+    "timestamp": "2026-05-24T07:20:47.275Z",
+    "severity": "High"
+  },
+  {
+    "disease": "Common Cold",
+    "region": "Karoi",
+    "timestamp": "2026-05-28T07:20:47.275Z",
+    "severity": "Low"
+  },
+  {
+    "disease": "Fungal infection",
+    "region": "Magunje",
+    "timestamp": "2026-06-01T07:20:47.275Z",
+    "severity": "Low"
+  },
+  {
+    "disease": "Gastroenteritis",
+    "region": "Chitindiva",
+    "timestamp": "2026-05-28T07:20:47.275Z",
+    "severity": "Medium"
+  },
+  {
+    "disease": "Bronchial Asthma",
+    "region": "Magunje",
+    "timestamp": "2026-05-30T07:20:47.275Z",
+    "severity": "High"
+  },
+  {
+    "disease": "Bronchial Asthma",
+    "region": "Karoi",
+    "timestamp": "2026-05-26T07:20:47.275Z",
+    "severity": "High"
+  },
+  {
+    "disease": "Typhoid",
+    "region": "Kazangarare",
+    "timestamp": "2026-05-23T07:20:47.275Z",
+    "severity": "High"
+  },
+  {
+    "disease": "Typhoid",
+    "region": "Kazangarare",
+    "timestamp": "2026-06-01T07:20:47.275Z",
+    "severity": "High"
+  },
+  {
+    "disease": "Bronchial Asthma",
+    "region": "Kazangarare",
+    "timestamp": "2026-05-24T07:20:47.275Z",
+    "severity": "High"
+  },
+  {
+    "disease": "Typhoid",
+    "region": "Kebvunde",
+    "timestamp": "2026-06-03T07:20:47.275Z",
+    "severity": "High"
+  },
+  {
+    "disease": "Fungal infection",
+    "region": "Magunje",
+    "timestamp": "2026-05-26T07:20:47.275Z",
+    "severity": "Low"
+  },
+  {
+    "disease": "Common Cold",
+    "region": "Magunje",
+    "timestamp": "2026-05-28T07:20:47.275Z",
+    "severity": "Low"
+  },
+  {
+    "disease": "Bronchial Asthma",
+    "region": "Kebvunde",
+    "timestamp": "2026-05-29T07:20:47.275Z",
+    "severity": "High"
+  },
+  {
+    "disease": "Fungal infection",
+    "region": "Karoi",
+    "timestamp": "2026-05-28T07:20:47.275Z",
+    "severity": "Low"
+  },
+  {
+    "disease": "Gastroenteritis",
+    "region": "Magunje",
+    "timestamp": "2026-06-03T07:20:47.275Z",
+    "severity": "Medium"
+  },
+  {
+    "disease": "Common Cold",
+    "region": "Karoi",
+    "timestamp": "2026-05-25T07:20:47.275Z",
+    "severity": "Low"
+  },
+  {
+    "disease": "Bronchial Asthma",
+    "region": "Magunje",
+    "timestamp": "2026-05-26T07:20:47.275Z",
+    "severity": "High"
+  },
+  {
+    "disease": "Malaria",
+    "region": "Kebvunde",
+    "timestamp": "2026-05-27T07:20:47.275Z",
+    "severity": "High"
+  },
+  {
+    "disease": "Common Cold",
+    "region": "Chitindiva",
+    "timestamp": "2026-05-30T07:20:47.275Z",
+    "severity": "Low"
+  },
+  {
+    "disease": "Fungal infection",
+    "region": "Karoi",
+    "timestamp": "2026-05-27T07:20:47.275Z",
+    "severity": "Low"
+  },
+  {
+    "disease": "Gastroenteritis",
+    "region": "Kazangarare",
+    "timestamp": "2026-06-01T07:20:47.275Z",
+    "severity": "Medium"
+  },
+  {
+    "disease": "Fungal infection",
+    "region": "Magunje",
+    "timestamp": "2026-05-28T07:20:47.275Z",
+    "severity": "Low"
+  },
+  {
+    "disease": "Gastroenteritis",
+    "region": "Kazangarare",
+    "timestamp": "2026-05-28T07:20:47.275Z",
+    "severity": "Medium"
+  },
+  {
+    "disease": "Typhoid",
+    "region": "Karoi",
+    "timestamp": "2026-05-30T07:20:47.275Z",
+    "severity": "High"
+  },
+  {
+    "disease": "Malaria",
+    "region": "Chitindiva",
+    "timestamp": "2026-06-05T08:01:15.051Z",
+    "severity": "High"
+  },
+  {
+    "disease": "Drug Reaction",
+    "region": "Chitindiva",
+    "timestamp": "2026-06-05T12:09:14.933Z",
+    "severity": "High"
+  },
+  {
+    "disease": "Allergy",
+    "region": "Chitindiva",
+    "timestamp": "2026-06-05T12:23:26.949Z",
+    "severity": "Low"
+  }
+]

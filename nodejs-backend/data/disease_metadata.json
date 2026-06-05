@@ -1,0 +1,248 @@
+{
+  "Fungal infection": {
+    "severity": "Low",
+    "longevity": "1-2 weeks",
+    "medications": ["Clotrimazole cream", "Miconazole ointment", "Fluconazole (if severe)"],
+    "advice": ["Keep the affected skin clean and dry.", "Avoid sharing towels or clothing.", "Apply topical anti-fungal cream as directed."]
+  },
+  "Allergy": {
+    "severity": "Low",
+    "longevity": "1-3 days",
+    "medications": ["Cetirizine", "Loratadine", "Diphenhydramine"],
+    "advice": ["Identify and avoid allergen triggers.", "Use cool compresses on itchy skin/eyes.", "Stay indoors when pollen or dust counts are high."]
+  },
+  "GERD": {
+    "severity": "Medium",
+    "longevity": "Chronic (long-term management)",
+    "medications": ["Omeprazole", "Ranitidine", "Antacids (Mylanta)"],
+    "advice": ["Eat smaller, more frequent meals.", "Avoid lying down for 2-3 hours after eating.", "Avoid spicy, greasy, or acidic foods."]
+  },
+  "Chronic cholestasis": {
+    "severity": "High",
+    "longevity": "Chronic / Prolonged",
+    "medications": ["Ursodeoxycholic acid", "Cholestyramine", "Vitamin supplements (A, D, E, K)"],
+    "advice": ["Avoid alcohol completely.", "Monitor liver enzymes regularly under medical supervision.", "Seek specialist consultation for long-term liver support."]
+  },
+  "Drug Reaction": {
+    "severity": "High",
+    "longevity": "1-2 weeks",
+    "medications": ["Antihistamines", "Corticosteroids (prednisone)"],
+    "advice": ["Stop taking the suspected medication immediately.", "Seek urgent medical attention if you experience swelling of the face or difficulty breathing.", "Keep a record of the drug name to avoid future exposure."]
+  },
+  "Peptic ulcer diseae": {
+    "severity": "Medium",
+    "longevity": "Weeks to months",
+    "medications": ["Omeprazole", "Amoxicillin & Clarithromycin (if H. pylori)", "Antacids"],
+    "advice": ["Avoid NSAID pain relievers like Ibuprofen or Aspirin.", "Quit smoking and avoid alcohol.", "Limit spicy foods, caffeine, and acidic beverages."]
+  },
+  "AIDS": {
+    "severity": "High",
+    "longevity": "Chronic (lifetime management)",
+    "medications": ["Antiretroviral Therapy (ART) drugs (e.g., Tenofovir, Lamivudine)"],
+    "advice": ["Adhere strictly to daily antiretroviral therapy (ART).", "Eat a nutritious, balanced diet to boost immunity.", "Receive regular CD4 and viral load monitoring at Karoi District Hospital."]
+  },
+  "Diabetes ": {
+    "severity": "Medium",
+    "longevity": "Chronic (lifetime management)",
+    "medications": ["Metformin", "Glibenclamide", "Insulin injections"],
+    "advice": ["Monitor blood glucose levels regularly.", "Follow a low-sugar, high-fiber diet.", "Engage in regular physical activity and monitor foot health."]
+  },
+  "Gastroenteritis": {
+    "severity": "Low",
+    "longevity": "3-7 days",
+    "medications": ["Oral Rehydration Salts (ORS)", "Zinc supplements (for children)", "Paracetamol (for fever)"],
+    "advice": ["Drink plenty of fluids/ORS to prevent dehydration.", "Eat soft, bland foods (bananas, rice, applesauce).", "Wash hands thoroughly with soap and clean water before eating."]
+  },
+  "Bronchial Asthma": {
+    "severity": "High",
+    "longevity": "Chronic (long-term management)",
+    "medications": ["Salbutamol inhaler (rescue)", "Beclometasone inhaler (preventer)"],
+    "advice": ["Always keep your rescue inhaler close at hand.", "Avoid triggers such as smoke, dust, and cold air.", "Seek emergency care if breathing difficulty does not improve with inhaler use."]
+  },
+  "Hypertension ": {
+    "severity": "Medium",
+    "longevity": "Chronic (lifetime management)",
+    "medications": ["Amlodipine", "Losartan", "Hydrochlorothiazide"],
+    "advice": ["Reduce dietary salt and sodium intake.", "Exercise regularly (30 minutes of walking daily).", "Avoid stress and check blood pressure weekly."]
+  },
+  "Migraine": {
+    "severity": "Low",
+    "longevity": "1-3 days",
+    "medications": ["Ibuprofen", "Paracetamol", "Sumatriptan"],
+    "advice": ["Rest in a quiet, dark, and cool room.", "Stay hydrated and avoid skipping meals.", "Identify food or environmental triggers (e.g., caffeine, bright lights)."]
+  },
+  "Cervical spondylosis": {
+    "severity": "Medium",
+    "longevity": "Chronic / Prolonged",
+    "medications": ["Ibuprofen", "Paracetamol", "Muscle relaxants"],
+    "advice": ["Maintain good posture while sitting or working.", "Perform gentle neck stretching exercises.", "Apply warm compresses to relieve muscle stiffness."]
+  },
+  "Paralysis (brain hemorrhage)": {
+    "severity": "High",
+    "longevity": "Chronic / Permanent without rehab",
+    "medications": ["Blood pressure controllers", "Osmotic diuretics (in hospital)"],
+    "advice": ["Seek emergency medical attention immediately.", "Do NOT give the patient anything to eat or drink (choking hazard).", "Transfer the patient urgently to Karoi District Hospital or Chidamoyo Hospital."]
+  },
+  "Jaundice": {
+    "severity": "Medium",
+    "longevity": "2-4 weeks",
+    "medications": ["Symptomatic relief", "Supportive therapy"],
+    "advice": ["Rest as much as possible.", "Avoid greasy, heavy foods and alcohol.", "Seek medical tests to determine the underlying cause (e.g., Hepatitis, Gallstones)."]
+  },
+  "Malaria": {
+    "severity": "High",
+    "longevity": "1-2 weeks",
+    "medications": ["Artemether-lumefantrine (Coartem)", "Artesunate (severe cases)", "Paracetamol"],
+    "advice": ["Seek a malaria rapid test at the nearest clinic immediately.", "Complete the full course of anti-malarial medication even if you feel better.", "Always sleep under insecticide-treated mosquito nets."]
+  },
+  "Chicken pox": {
+    "severity": "Low",
+    "longevity": "1-2 weeks",
+    "medications": ["Calamine lotion", "Paracetamol", "Antihistamines (for itching)"],
+    "advice": ["Isolate the patient to prevent spreading to others.", "Avoid scratching blisters to prevent bacterial infections and scarring.", "Wear loose, light clothing."]
+  },
+  "Dengue": {
+    "severity": "High",
+    "longevity": "1-2 weeks",
+    "medications": ["Paracetamol (for fever/pain)", "Oral Rehydration Salts"],
+    "advice": ["Avoid Aspirin and Ibuprofen as they increase bleeding risks.", "Rest and drink plenty of fluids/ORS.", "Prevent mosquito bites by using nets and insect repellents."]
+  },
+  "Typhoid": {
+    "severity": "High",
+    "longevity": "2-3 weeks",
+    "medications": ["Ciprofloxacin", "Ceftriaxone", "Azithromycin"],
+    "advice": ["Take antibiotics strictly as prescribed by a health worker.", "Drink only boiled or treated water.", "Maintain high standards of hygiene and wash hands after using the toilet."]
+  },
+  "hepatitis A": {
+    "severity": "Medium",
+    "longevity": "2-6 weeks",
+    "medications": ["Supportive care", "Paracetamol (use sparingly)"],
+    "advice": ["Wash hands thoroughly with soap after using the restroom.", "Drink safe, clean water.", "Avoid alcohol and taxing medications to protect your liver."]
+  },
+  "Hepatitis B": {
+    "severity": "High",
+    "longevity": "Chronic (long-term management)",
+    "medications": ["Tenofovir", "Entecavir"],
+    "advice": ["Avoid alcohol completely.", "Do not share personal items like razors or toothbrushes.", "Practice safe sex and get household members vaccinated."]
+  },
+  "Hepatitis C": {
+    "severity": "High",
+    "longevity": "Chronic / Curable with antivirals",
+    "medications": ["Sofosbuvir", "Ledipasvir", "Velpatasvir"],
+    "advice": ["Consult a liver specialist at Karoi District Hospital.", "Avoid sharing needles or personal hygiene items.", "Eat a balanced diet and avoid alcohol."]
+  },
+  "Hepatitis D": {
+    "severity": "High",
+    "longevity": "Chronic / Severe",
+    "medications": ["Pegylated Interferon-alpha"],
+    "advice": ["Hepatitis D only occurs in individuals infected with Hepatitis B.", "Consult a specialist for dual-virus management.", "Avoid alcohol and check liver function quarterly."]
+  },
+  "Hepatitis E": {
+    "severity": "High",
+    "longevity": "2-6 weeks",
+    "medications": ["Supportive care", "Ribavirin (severe cases)"],
+    "advice": ["Maintain strict hygiene and drink only boiled/treated water.", "Pregnant women are at high risk of severe complications; seek clinic admission immediately.", "Avoid alcohol."]
+  },
+  "Alcoholic hepatitis": {
+    "severity": "High",
+    "longevity": "Weeks to months",
+    "medications": ["Prednisolone (corticosteroid)", "Nutritional supplements"],
+    "advice": ["Stop drinking alcohol immediately and permanently.", "Eat a high-calorie, nutrient-rich diet.", "Seek medical evaluation for liver damage progress."]
+  },
+  "Tuberculosis": {
+    "severity": "High",
+    "longevity": "6-9 months",
+    "medications": ["Rifampicin", "Isoniazid", "Pyrazinamide", "Ethambutol"],
+    "advice": ["Strictly follow the daily TB treatment course (DOTS) without missing doses.", "Cover your mouth when coughing and stay in well-ventilated rooms.", "Eat protein-rich foods to help rebuild body strength."]
+  },
+  "Common Cold": {
+    "severity": "Low",
+    "longevity": "3-10 days",
+    "medications": ["Paracetamol", "Decongestants", "Cough lozenges"],
+    "advice": ["Drink plenty of warm liquids (tea, soup).", "Rest and get sufficient sleep.", "Steam inhalation can help clear nasal passages."]
+  },
+  "Pneumonia": {
+    "severity": "High",
+    "longevity": "2-3 weeks",
+    "medications": ["Amoxicillin", "Azithromycin", "Paracetamol"],
+    "advice": ["Complete the entire antibiotic course prescribed by your doctor.", "Drink warm fluids and rest in a comfortable position.", "Seek urgent care if breathing becomes shallow or fingernails/lips turn blue."]
+  },
+  "Dimorphic hemmorhoids(piles)": {
+    "severity": "Low",
+    "longevity": "1-2 weeks",
+    "medications": ["Anusol cream", "Stool softeners (Lactulose)", "Ibuprofen"],
+    "advice": ["Increase fiber intake (fruits, vegetables, whole grains).", "Drink at least 8 glasses of water daily.", "Avoid straining during bowel movements and take warm sitz baths."]
+  },
+  "Heart attack": {
+    "severity": "High",
+    "longevity": "Emergency (immediate care required)",
+    "medications": ["Aspirin (chew 300mg immediately as first aid)", "Glyceryl trinitrate"],
+    "advice": ["This is a life-threatening medical emergency.", "Call for help immediately; do not attempt to walk or exert yourself.", "Sit or lie down in a comfortable position while waiting for transport to Karoi District Hospital."]
+  },
+  "Varicose veins": {
+    "severity": "Low",
+    "longevity": "Chronic (long-term management)",
+    "medications": ["Flavone supplements", "Pain relievers (Ibuprofen)"],
+    "advice": ["Wear compression stockings daily.", "Elevate your legs above heart level when resting.", "Avoid sitting or standing in one position for long periods."]
+  },
+  "Hypothyroidism": {
+    "severity": "Medium",
+    "longevity": "Chronic (lifetime management)",
+    "medications": ["Levothyroxine (thyroid hormone)"],
+    "advice": ["Take your thyroid medication daily on an empty stomach.", "Get your TSH levels checked periodically at the clinic.", "Eat a high-fiber diet to manage chronic constipation."]
+  },
+  "Hyperthyroidism": {
+    "severity": "Medium",
+    "longevity": "Chronic (long-term management)",
+    "medications": ["Carbimazole", "Propylthiouracil", "Propranolol (for heart rate)"],
+    "advice": ["Follow up closely with a physician at Karoi District Hospital.", "Monitor heart rate and body weight regularly.", "Ensure adequate rest and hydration."]
+  },
+  "Hypoglycemia": {
+    "severity": "Medium",
+    "longevity": "1-2 hours (rapid recovery)",
+    "medications": ["Glucose tablets", "Sugar water", "Intravenous dextrose (if unconscious)"],
+    "advice": ["Immediately consume 15g of fast-acting sugar (half cup juice, 3 teaspoons sugar).", "Check blood sugar after 15 minutes.", "Follow up with a small snack (bread, biscuits) once sugar levels rise."]
+  },
+  "Osteoarthristis": {
+    "severity": "Low",
+    "longevity": "Chronic (lifetime management)",
+    "medications": ["Paracetamol", "Ibuprofen gel (topical)", "Glucosamine"],
+    "advice": ["Keep joints active with gentle, low-impact exercise (swimming, walking).", "Maintain a healthy body weight to reduce joint load.", "Apply warm heat packs to stiff joints."]
+  },
+  "Arthritis": {
+    "severity": "Low",
+    "longevity": "Chronic (lifetime management)",
+    "medications": ["Ibuprofen", "Methotrexate", "Prednisolone"],
+    "advice": ["Stay physically active within comfort limits.", "Apply cold packs to swollen, inflamed joints.", "Use assistive devices to protect joints during daily chores."]
+  },
+  "(vertigo) Paroymsal  Positional Vertigo": {
+    "severity": "Low",
+    "longevity": "Days to weeks",
+    "medications": ["Meclizine", "Betahistine"],
+    "advice": ["Avoid sudden movements of the head.", "Perform the Epley maneuver (positioning exercise) under guidance.", "Sit down immediately if you feel the room spinning to prevent falls."]
+  },
+  "Acne": {
+    "severity": "Low",
+    "longevity": "Weeks to months",
+    "medications": ["Benzoyl peroxide gel", "Salicylic acid wash", "Clindamycin topical"],
+    "advice": ["Wash your face twice daily with a gentle cleanser.", "Avoid picking, squeezing, or touching pimples.", "Use oil-free (non-comedogenic) cosmetics."]
+  },
+  "Urinary tract infection": {
+    "severity": "Medium",
+    "longevity": "5-7 days",
+    "medications": ["Nitrofurantoin", "Ciprofloxacin", "Paracetamol"],
+    "advice": ["Drink plenty of water (2-3 liters daily) to flush out bacteria.", "Urinate when you feel the need; do not hold it.", "Wipe from front to back after using the toilet."]
+  },
+  "Psoriasis": {
+    "severity": "Low",
+    "longevity": "Chronic (lifetime management)",
+    "medications": ["Hydrocortisone cream", "Coal tar ointment", "Calcipotriol cream"],
+    "advice": ["Apply rich moisturizers to skin regularly.", "Expose skin to brief periods of natural sunlight.", "Avoid stress, alcohol, and skin injuries which trigger flare-ups."]
+  },
+  "Impetigo": {
+    "severity": "Low",
+    "longevity": "1-2 weeks",
+    "medications": ["Mupirocin ointment (Bactroban)", "Amoxicillin (if widespread)"],
+    "advice": ["Gently wash the sores with soap and warm water, removing crusts.", "Keep sores covered with clean bandages to prevent spreading.", "Wash hands and clothing frequently to avoid infecting family members."]
+  }
+}

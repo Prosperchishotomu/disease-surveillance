@@ -1,0 +1,72 @@
+[
+  {
+    "id": "chitindiva_clinic",
+    "name": "Chitindiva Clinic",
+    "type": "Local Health Clinic",
+    "latitude": -16.25,
+    "longitude": 29.85,
+    "services": ["Outpatient care", "Malaria rapid testing", "Antenatal care", "Basic immunizations"],
+    "hours": "Mon - Fri, 8:00 AM - 4:30 PM",
+    "contact": "+263 77 123 4567"
+  },
+  {
+    "id": "kazangarare_clinic",
+    "name": "Kazangarare Clinic",
+    "type": "Local Health Clinic",
+    "latitude": -16.15,
+    "longitude": 29.90,
+    "services": ["Malaria treatment", "HIV testing & counseling", "Primary healthcare", "Child health monitoring"],
+    "hours": "Mon - Fri, 8:00 AM - 4:30 PM",
+    "contact": "+263 77 234 5678"
+  },
+  {
+    "id": "kebvunde_clinic",
+    "name": "Kebvunde Clinic",
+    "type": "Local Health Clinic",
+    "latitude": -16.30,
+    "longitude": 29.70,
+    "services": ["Primary healthcare", "Wound care", "Basic maternity ward", "TB screening"],
+    "hours": "Mon - Fri, 8:00 AM - 4:30 PM (24/7 Maternity Emergency)",
+    "contact": "+263 77 345 6789"
+  },
+  {
+    "id": "mwami_clinic",
+    "name": "Mwami Clinic",
+    "type": "Local Health Clinic",
+    "latitude": -16.40,
+    "longitude": 29.60,
+    "services": ["Family planning", "ART refills & adherence counseling", "Outpatient care", "Nutrition tracking"],
+    "hours": "Mon - Fri, 8:00 AM - 4:30 PM",
+    "contact": "+263 77 456 7890"
+  },
+  {
+    "id": "chidamoyo_hospital",
+    "name": "Chidamoyo Christian Hospital",
+    "type": "Mission Referral Hospital",
+    "latitude": -16.50,
+    "longitude": 29.35,
+    "services": ["Full surgical theater", "Inpatient wards", "Pediatric care", "Clinical laboratory", "Dental care", "Emergency maternity"],
+    "hours": "24 Hours / 7 Days",
+    "contact": "+263 61 215 1234"
+  },
+  {
+    "id": "magunje_hospital",
+    "name": "Magunje Rural Hospital",
+    "type": "Rural District Hospital",
+    "latitude": -16.53,
+    "longitude": 29.47,
+    "services": ["Dental clinic", "TB treatment ward", "X-ray services", "ART clinic", "General medicine inpatient"],
+    "hours": "24 Hours / 7 Days",
+    "contact": "+263 61 214 5678"
+  },
+  {
+    "id": "karoi_hospital",
+    "name": "Karoi District Hospital",
+    "type": "District Referral Hospital",
+    "latitude": -16.82,
+    "longitude": 29.69,
+    "services": ["Specialist consultations", "Emergency surgery & theater", "ICU & High Dependency Unit", "Blood bank", "Diagnostic ultrasound & digital X-ray", "Pharmacy"],
+    "hours": "24 Hours / 7 Days",
+    "contact": "+263 61 212 9876"
+  }
+]
