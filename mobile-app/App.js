@@ -66,10 +66,11 @@ export default function App() {
   const [activeTab, setActiveTab] = useState('home');
   const [selectedVillage, setSelectedVillage] = useState(VILLAGES[0]);
   const [showVillageDropdown, setShowVillageDropdown] = useState(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   // Symptom Checker State
-  const [searchQuery, setSearchQuery] = useState('');
-  const [showSymptomDropdown, setShowSymptomDropdown] = useState(false);
+  const [currentSymptomInput, setCurrentSymptomInput] = useState('');
+  const [unrecognizedWarning, setUnrecognizedWarning] = useState('');
   const [selectedSymptoms, setSelectedSymptoms] = useState([]);
   const [loading, setLoading] = useState(false);
   const [predictionResult, setPredictionResult] = useState(null);
@@ -174,20 +175,108 @@ export default function App() {
     setErrorMsg('');
   };
 
-  // Filter symptoms list by search query
-  const filteredSymptoms = RAW_SYMPTOMS.filter(symptom => {
-    const label = formatSymptomLabel(symptom).toLowerCase();
-    return label.includes(searchQuery.toLowerCase()) && !selectedSymptoms.includes(symptom);
-  });
+  const handleAddFreeTextSymptom = () => {
+    if (!currentSymptomInput.trim()) return;
+    
+    // Fuzzy matching logic
+    // 1. Lowercase and replace spaces with underscores
+    const normalizedInput = currentSymptomInput.trim().toLowerCase().replace(/\s+/g, '_');
+    const inputWithoutUnderscores = normalizedInput.replace(/_/g, '');
+    
+    // 2. Exact match check
+    let matchedSymptom = RAW_SYMPTOMS.find(sym => sym === normalizedInput);
+    
+    // 3. Substring match check
+    if (!matchedSymptom) {
+      matchedSymptom = RAW_SYMPTOMS.find(sym => {
+        const symClean = sym.replace(/_/g, '');
+        return symClean.includes(inputWithoutUnderscores) || inputWithoutUnderscores.includes(symClean);
+      });
+    }
+
+    if (matchedSymptom) {
+      if (!selectedSymptoms.includes(matchedSymptom)) {
+        setSelectedSymptoms([...selectedSymptoms, matchedSymptom]);
+      }
+      setCurrentSymptomInput('');
+      setUnrecognizedWarning('');
+    } else {
+      setUnrecognizedWarning(`Symptom '${currentSymptomInput}' not recognized. Our AI focuses on 41 common diseases.`);
+      // Keep input so user can modify it, but show warning
+      setTimeout(() => setUnrecognizedWarning(''), 5000);
+    }
+  };
 
   return (
     <View style={styles.webWrapper}>
       <View style={styles.mobileContainer}>
+        {/* Sidebar Overlay */}
+        {isSidebarOpen && (
+          <View style={styles.sidebarOverlay}>
+            <TouchableOpacity 
+              style={styles.sidebarCloseArea} 
+              activeOpacity={1}
+              onPress={() => setIsSidebarOpen(false)} 
+            />
+            <View style={styles.sidebarPanel}>
+              <View style={styles.sidebarHeader}>
+                <Text style={styles.sidebarHeaderTitle}>Main Menu</Text>
+                <TouchableOpacity onPress={() => setIsSidebarOpen(false)}>
+                  <Text style={styles.sidebarCloseBtn}>✖</Text>
+                </TouchableOpacity>
+              </View>
+              
+              <ScrollView>
+                <TouchableOpacity style={styles.sidebarItem} onPress={() => setIsSidebarOpen(false)}>
+                  <Text style={styles.sidebarItemIcon}>👤</Text>
+                  <Text style={styles.sidebarItemText}>My Health Profile</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity style={styles.sidebarItem} onPress={() => setIsSidebarOpen(false)}>
+                  <Text style={styles.sidebarItemIcon}>📞</Text>
+                  <Text style={styles.sidebarItemText}>Emergency Contacts</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity style={styles.sidebarItem} onPress={() => setIsSidebarOpen(false)}>
+                  <Text style={styles.sidebarItemIcon}>🌐</Text>
+                  <Text style={styles.sidebarItemText}>Language (English/Shona)</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity style={styles.sidebarItem} onPress={() => setIsSidebarOpen(false)}>
+                  <Text style={styles.sidebarItemIcon}>ℹ️</Text>
+                  <Text style={styles.sidebarItemText}>About Rural Health AI</Text>
+                </TouchableOpacity>
+
+                <TouchableOpacity style={styles.sidebarItem} onPress={() => setIsSidebarOpen(false)}>
+                  <Text style={styles.sidebarItemIcon}>⚙️</Text>
+                  <Text style={styles.sidebarItemText}>Settings</Text>
+                </TouchableOpacity>
+                
+                {isChwAuthorized && (
+                  <TouchableOpacity style={styles.sidebarItem} onPress={() => {
+                    setIsChwAuthorized(false);
+                    setChwPasscode('');
+                    setIsSidebarOpen(false);
+                  }}>
+                    <Text style={styles.sidebarItemIcon}>🔒</Text>
+                    <Text style={styles.sidebarItemText}>Logout CHW</Text>
+                  </TouchableOpacity>
+                )}
+              </ScrollView>
+            </View>
+          </View>
+        )}
+
         {/* App Header */}
         <View style={styles.header}>
-          <View>
-            <Text style={styles.logoTitle}>Rural Health AI</Text>
-            <Text style={styles.logoSubtitle}>Hurungwe Health Services</Text>
+          <View style={styles.headerTitleRow}>
+            <TouchableOpacity style={styles.hamburgerBtn} onPress={() => setIsSidebarOpen(true)}>
+              <Text style={styles.hamburgerText}>☰</Text>
+            </TouchableOpacity>
+            <View>
+              <Text style={styles.logoTitle}>Rural Health AI</Text>
+              <Text style={styles.logoSubtitle}>Hurungwe Health Services</Text>
+            </View>
           </View>
           
           {/* Location Selector */}
@@ -315,44 +404,25 @@ export default function App() {
                 )}
               </View>
 
-              {/* Dropdown for selecting symptoms */}
-              <View style={{ zIndex: 10, position: 'relative', marginBottom: 20 }}>
-                <TouchableOpacity 
-                  style={styles.symptomDropdownSelector}
-                  onPress={() => setShowSymptomDropdown(!showSymptomDropdown)}
-                >
-                  <Text style={styles.symptomDropdownLabel}>Select a Symptom ▾</Text>
+              {/* Free-text Symptom Entry */}
+              <View style={styles.freeTextContainer}>
+                <TextInput 
+                  style={styles.freeTextInput}
+                  placeholder="Type symptom (e.g. headache, fever)..."
+                  value={currentSymptomInput}
+                  onChangeText={setCurrentSymptomInput}
+                  onSubmitEditing={handleAddFreeTextSymptom}
+                />
+                <TouchableOpacity style={styles.addFreeTextBtn} onPress={handleAddFreeTextSymptom}>
+                  <Text style={styles.addFreeTextBtnText}>Add</Text>
                 </TouchableOpacity>
-
-                {showSymptomDropdown && (
-                  <View style={styles.symptomDropdownContainer}>
-                    <TextInput 
-                      style={styles.dropdownSearchInput}
-                      placeholder="Search symptoms (e.g. fever, rash)..."
-                      value={searchQuery}
-                      onChangeText={setSearchQuery}
-                    />
-                    <ScrollView style={styles.symptomDropdownList} nestedScrollEnabled={true}>
-                      {filteredSymptoms.map((sym, index) => (
-                        <TouchableOpacity 
-                          key={index} 
-                          style={styles.dropdownItem}
-                          onPress={() => {
-                            setSelectedSymptoms([...selectedSymptoms, sym]);
-                            setSearchQuery('');
-                            setShowSymptomDropdown(false);
-                          }}
-                        >
-                          <Text style={styles.dropdownText}>+ {formatSymptomLabel(sym)}</Text>
-                        </TouchableOpacity>
-                      ))}
-                      {filteredSymptoms.length === 0 && (
-                        <Text style={styles.emptySearchText}>No matching symptoms found.</Text>
-                      )}
-                    </ScrollView>
-                  </View>
-                )}
               </View>
+
+              {unrecognizedWarning !== '' && (
+                <View style={styles.warningBox}>
+                  <Text style={styles.warningText}>⚠️ {unrecognizedWarning}</Text>
+                </View>
+              )}
 
               {/* Submit Prediction */}
               <TouchableOpacity 
@@ -742,6 +812,85 @@ const styles = StyleSheet.create({
     borderColor: '#334155', // metallic border frame
     flexDirection: 'column'
   },
+  sidebarOverlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    zIndex: 999,
+    flexDirection: 'row'
+  },
+  sidebarCloseArea: {
+    flex: 1
+  },
+  sidebarPanel: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    bottom: 0,
+    width: 280,
+    backgroundColor: '#ffffff',
+    shadowColor: '#000',
+    shadowOffset: { width: 4, height: 0 },
+    shadowOpacity: 0.3,
+    shadowRadius: 10,
+    elevation: 10,
+    zIndex: 1000
+  },
+  sidebarHeader: {
+    backgroundColor: '#0f766e',
+    paddingTop: 45,
+    paddingBottom: 20,
+    paddingHorizontal: 20,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center'
+  },
+  sidebarHeaderTitle: {
+    color: '#ffffff',
+    fontSize: 20,
+    fontWeight: 'bold'
+  },
+  sidebarCloseBtn: {
+    color: '#ffffff',
+    fontSize: 20,
+    fontWeight: 'bold',
+    padding: 4
+  },
+  sidebarItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 16,
+    paddingHorizontal: 20,
+    borderBottomWidth: 1,
+    borderBottomColor: '#f1f5f9'
+  },
+  sidebarItemIcon: {
+    fontSize: 20,
+    marginRight: 16,
+    width: 30,
+    textAlign: 'center'
+  },
+  sidebarItemText: {
+    fontSize: 15,
+    color: '#334155',
+    fontWeight: '500'
+  },
+  headerTitleRow: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  },
+  hamburgerBtn: {
+    marginRight: 12,
+    padding: 4
+  },
+  hamburgerText: {
+    color: '#ffffff',
+    fontSize: 24,
+    fontWeight: 'bold'
+  },
   header: {
     backgroundColor: '#0f766e', // deep teal
     paddingTop: 45,
@@ -799,22 +948,46 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#e2e8f0'
   },
-  dropdownItem: {
+  freeTextContainer: {
+    flexDirection: 'row',
+    marginBottom: 10,
+    alignItems: 'center'
+  },
+  freeTextInput: {
+    flex: 1,
+    borderWidth: 1,
+    borderColor: '#cbd5e1',
+    borderRadius: 8,
+    padding: 12,
+    backgroundColor: '#ffffff',
+    fontSize: 14,
+    color: '#334155'
+  },
+  addFreeTextBtn: {
+    backgroundColor: '#0f766e',
     paddingVertical: 12,
     paddingHorizontal: 16,
-    borderBottomWidth: 1,
-    borderBottomColor: '#f1f5f9'
+    borderRadius: 8,
+    marginLeft: 10,
+    justifyContent: 'center',
+    alignItems: 'center'
   },
-  dropdownItemActive: {
-    backgroundColor: '#ccfbf1'
-  },
-  dropdownText: {
-    color: '#334155',
-    fontSize: 14
-  },
-  dropdownTextActive: {
-    color: '#0f766e',
+  addFreeTextBtnText: {
+    color: '#ffffff',
     fontWeight: 'bold'
+  },
+  warningBox: {
+    backgroundColor: '#fff1f2',
+    borderColor: '#fecdd3',
+    borderWidth: 1,
+    borderRadius: 8,
+    padding: 12,
+    marginBottom: 15
+  },
+  warningText: {
+    color: '#e11d48',
+    fontSize: 13,
+    fontWeight: '500'
   },
   body: {
     flex: 1

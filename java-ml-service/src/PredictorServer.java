@@ -38,7 +38,7 @@ public class PredictorServer {
     private static double[][] logCondP0; // [classIndex][symptomIndex] -> log P(S_i = 0 | C)
 
     public static void main(String[] args) {
-        String trainingPath = "../dataset/Training.csv";
+        String trainingPath = "../dataset/Training_Augmented.csv";
         String testingPath = "../dataset/Testing.csv";
         
         System.out.println("Starting Rural Health AI ML Service...");

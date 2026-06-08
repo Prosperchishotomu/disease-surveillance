@@ -286,5 +286,23 @@
     "region": "Chitindiva",
     "timestamp": "2026-06-05T12:23:26.949Z",
     "severity": "Low"
+  },
+  {
+    "disease": "Allergy",
+    "region": "Chitindiva",
+    "timestamp": "2026-06-05T21:39:27.339Z",
+    "severity": "Low"
+  },
+  {
+    "disease": "Impetigo",
+    "region": "Chitindiva",
+    "timestamp": "2026-06-06T03:36:22.543Z",
+    "severity": "Low"
+  },
+  {
+    "disease": "Fungal infection",
+    "region": "Chitindiva",
+    "timestamp": "2026-06-06T03:36:38.741Z",
+    "severity": "Low"
   }
 ]
