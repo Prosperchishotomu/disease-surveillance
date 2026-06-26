@@ -1,0 +1,74 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory
+coverage
+*.lcov
+
+# node_modules
+node_modules/
+
+# Dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# Testing
+/coverage
+
+# Production
+/build
+/dist
+lib/
+
+# Misc
+.DS_Store
+*.jks
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+web-build/
+
+# Android
+build/
+.gradle/
+local.properties
+*.apk
+*.aab
+
+# iOS
+Pods/
+Podfile.lock
+*.xcworkspace/
+xcuserdata/
+DerivedData/
+
+# Metro
+.metro-health-check*
+
+# Babel
+.babel-cache/
+.babelrc.js
+
+# Misc
+*.swp
+*.swo
+*~
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project

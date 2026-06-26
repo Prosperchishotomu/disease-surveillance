@@ -1,0 +1,10 @@
+{
+  "name": "SurveillanceMobileApp",
+  "displayName": "Surveillance System",
+  "project": "surveillance_mobile",
+  "extra": {
+    "eas": {
+      "projectId": "1382da34-db80-4a31-8910-b3f4910a910c"
+    }
+  }
+}
