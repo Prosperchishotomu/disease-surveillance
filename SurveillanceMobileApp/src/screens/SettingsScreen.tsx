@@ -1,13 +1,7 @@
 import React from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  ScrollView,
-  TouchableOpacity,
-  Alert,
-} from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert } from 'react-native';
 import { API_BASE_URL, logout } from '../api/client';
+import { emitAuthChange } from '../api/authEvents';
 
 const SettingsScreen: React.FC = () => {
   const handleLogout = async () => {
@@ -18,7 +12,7 @@ const SettingsScreen: React.FC = () => {
         onPress: async () => {
           try {
             await logout();
-            // Navigation handled by App.tsx when auth state updates
+            emitAuthChange();
           } catch (error) {
             Alert.alert('Error', 'Failed to logout');
           }
@@ -39,9 +33,7 @@ const SettingsScreen: React.FC = () => {
 
         <View style={styles.settingItem}>
           <Text style={styles.settingLabel}>Last Updated</Text>
-          <Text style={styles.settingValue}>
-            {new Date().toLocaleDateString()}
-          </Text>
+          <Text style={styles.settingValue}>{new Date().toLocaleDateString()}</Text>
         </View>
       </View>
 

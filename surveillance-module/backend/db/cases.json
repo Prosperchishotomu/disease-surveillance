@@ -1,0 +1,272 @@
+[
+  {
+    "id": "ae94308a-bda3-48a6-83b3-4b70e70c538d",
+    "disease": "Dimorphic hemmorhoids(piles)",
+    "severity": "Medium",
+    "region": "Kebvunde Region",
+    "clinicId": "KBV",
+    "clinicName": "Kebvunde Clinic",
+    "facilityType": "Clinic",
+    "source": "mobile-app",
+    "notes": "Chest pains too",
+    "symptoms": [
+      "bladder_discomfort",
+      "bloody_stool"
+    ],
+    "symptomCorrections": [],
+    "predictionConfidence": 0.4919,
+    "topPredictions": [
+      {
+        "disease": "Dimorphic hemmorhoids(piles)",
+        "confidence": 0.4919,
+        "matchedSymptoms": [
+          "bloody_stool"
+        ]
+      },
+      {
+        "disease": "Urinary tract infection",
+        "confidence": 0.4919,
+        "matchedSymptoms": [
+          "bladder_discomfort"
+        ]
+      },
+      {
+        "disease": "(vertigo) Paroymsal  Positional Vertigo",
+        "confidence": 0.0054,
+        "matchedSymptoms": []
+      },
+      {
+        "disease": "AIDS",
+        "confidence": 0.0054,
+        "matchedSymptoms": []
+      },
+      {
+        "disease": "Acne",
+        "confidence": 0.0054,
+        "matchedSymptoms": []
+      }
+    ],
+    "timestamp": "2026-06-09T15:31:25.889Z",
+    "createdAt": "2026-06-09T15:31:25.889Z",
+    "deleted": false
+  },
+  {
+    "id": "f7544f9e-9c2b-4b6b-adf3-956928d07454",
+    "disease": "Typhoid",
+    "severity": "High",
+    "region": "Kebvunde Region",
+    "clinicId": "KBV",
+    "clinicName": "Kebvunde Clinic",
+    "facilityType": "Clinic",
+    "source": "web-dashboard",
+    "notes": "Endpoint verification",
+    "symptoms": [
+      "high_fever",
+      "headache",
+      "chills"
+    ],
+    "symptomCorrections": [
+      {
+        "original": "fever",
+        "normalized": "high_fever",
+        "matchedLabel": "High Fever",
+        "score": 1
+      }
+    ],
+    "predictionConfidence": 0.2737,
+    "topPredictions": [
+      {
+        "disease": "Typhoid",
+        "confidence": 0.2737,
+        "matchedSymptoms": [
+          "high_fever",
+          "headache",
+          "chills"
+        ]
+      },
+      {
+        "disease": "Dengue",
+        "confidence": 0.2568,
+        "matchedSymptoms": [
+          "high_fever",
+          "headache",
+          "chills"
+        ]
+      },
+      {
+        "disease": "Malaria",
+        "confidence": 0.2409,
+        "matchedSymptoms": [
+          "high_fever",
+          "headache",
+          "chills"
+        ]
+      },
+      {
+        "disease": "Common Cold",
+        "confidence": 0.226,
+        "matchedSymptoms": [
+          "high_fever",
+          "headache",
+          "chills"
+        ]
+      },
+      {
+        "disease": "Chicken pox",
+        "confidence": 0.0026,
+        "matchedSymptoms": [
+          "high_fever",
+          "headache"
+        ]
+      }
+    ],
+    "timestamp": "2026-06-25T18:20:17.895Z",
+    "createdAt": "2026-06-25T18:20:17.895Z",
+    "deleted": false
+  },
+  {
+    "id": "62c4a9e5-95c7-4724-9b08-28721654dc54",
+    "disease": "Typhoid",
+    "severity": "High",
+    "region": "Kebvunde Region",
+    "clinicId": "KBV",
+    "clinicName": "Kebvunde Clinic",
+    "facilityType": "Clinic",
+    "source": "web-dashboard",
+    "notes": "Endpoint verification",
+    "symptoms": [
+      "high_fever",
+      "headache",
+      "chills"
+    ],
+    "symptomCorrections": [
+      {
+        "original": "fever",
+        "normalized": "high_fever",
+        "matchedLabel": "High Fever",
+        "score": 1
+      }
+    ],
+    "predictionConfidence": 0.2737,
+    "topPredictions": [
+      {
+        "disease": "Typhoid",
+        "confidence": 0.2737,
+        "matchedSymptoms": [
+          "high_fever",
+          "headache",
+          "chills"
+        ]
+      },
+      {
+        "disease": "Dengue",
+        "confidence": 0.2568,
+        "matchedSymptoms": [
+          "high_fever",
+          "headache",
+          "chills"
+        ]
+      },
+      {
+        "disease": "Malaria",
+        "confidence": 0.2409,
+        "matchedSymptoms": [
+          "high_fever",
+          "headache",
+          "chills"
+        ]
+      },
+      {
+        "disease": "Common Cold",
+        "confidence": 0.226,
+        "matchedSymptoms": [
+          "high_fever",
+          "headache",
+          "chills"
+        ]
+      },
+      {
+        "disease": "Chicken pox",
+        "confidence": 0.0026,
+        "matchedSymptoms": [
+          "high_fever",
+          "headache"
+        ]
+      }
+    ],
+    "timestamp": "2026-06-25T18:30:04.858Z",
+    "createdAt": "2026-06-25T18:30:04.858Z",
+    "deleted": false
+  },
+  {
+    "id": "23bd1762-fcb9-4ae4-86a4-985a93e9b8ed",
+    "disease": "Malaria",
+    "severity": "Low",
+    "region": "Kebvunde Region",
+    "clinicId": "KBV",
+    "clinicName": "Kebvunde Clinic",
+    "facilityType": "Clinic",
+    "source": "web-dashboard",
+    "notes": "Endpoint verification case",
+    "symptoms": [],
+    "symptomCorrections": [],
+    "predictionConfidence": null,
+    "topPredictions": [],
+    "timestamp": "2026-06-25T18:30:04.920Z",
+    "createdAt": "2026-06-25T18:30:04.920Z",
+    "deleted": false
+  },
+  {
+    "id": "242d05ff-e7d4-4149-81df-3dbec2651719",
+    "disease": "Typhoid",
+    "severity": "Medium",
+    "region": "Kebvunde Region",
+    "clinicId": "KBV",
+    "clinicName": "Kebvunde Clinic",
+    "facilityType": "Clinic",
+    "source": "mobile-offline",
+    "notes": "",
+    "symptoms": [
+      "fever"
+    ],
+    "symptomCorrections": [],
+    "predictionConfidence": 1,
+    "topPredictions": [],
+    "timestamp": "2026-06-25T18:30:04.952Z",
+    "createdAt": "2026-06-25T18:30:04.952Z",
+    "deleted": false
+  },
+  {
+    "id": "c5fa1735-79bc-4bef-9573-80ea93731728",
+    "disease": "Malaria",
+    "severity": "Low",
+    "region": "Karoi Urban Region",
+    "clinicId": "KDH",
+    "clinicName": "Karoi District Hospital",
+    "facilityType": "District Hospital",
+    "source": "mobile-endpoint-test",
+    "notes": "mobile endpoint smoke test",
+    "symptoms": [
+      "high_fever"
+    ],
+    "symptomCorrections": [],
+    "predictionConfidence": null,
+    "topPredictions": [],
+    "selectedFacility": null,
+    "reportStandard": {
+      "format": "IDSR-compatible minimum case notification",
+      "fields": [
+        "eventDate",
+        "symptoms",
+        "severity",
+        "suspectedDisease",
+        "location",
+        "facilityReferral"
+      ]
+    },
+    "timestamp": "2026-06-26T16:36:17.931Z",
+    "createdAt": "2026-06-26T16:36:17.931Z",
+    "deleted": true,
+    "deletedAt": "2026-06-26T16:36:17.987Z"
+  }
+]

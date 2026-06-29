@@ -1,0 +1,13 @@
+{
+  "name": "rural-health-ai-surveillance-module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Epidemiological disease surveillance and outbreak detection module for Rural Health AI.",
+  "scripts": {
+    "start": "node backend/server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

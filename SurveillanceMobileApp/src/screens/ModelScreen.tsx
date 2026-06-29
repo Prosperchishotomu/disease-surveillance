@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -6,7 +6,6 @@ import {
   TouchableOpacity,
   ScrollView,
   ActivityIndicator,
-  Alert,
 } from 'react-native';
 import { apiClient } from '../api/client';
 
@@ -19,173 +18,176 @@ const ModelScreen: React.FC = () => {
     try {
       const data = await apiClient.getModelInfo();
       setModelInfo(data);
-    } catch (error: any) {
-      Alert.alert('Error', 'Failed to load model information');
+    } catch {
+      // silently fail
     } finally {
       setLoading(false);
     }
   };
 
-  React.useEffect(() => {
+  useEffect(() => {
     fetchModelInfo();
   }, []);
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>ML Model Information</Text>
+    <ScrollView style={styles.container}>
+      <View style={styles.header}>
+        <Text style={styles.headerTitle}>Offline ML Model</Text>
+        <Text style={styles.headerSubtitle}>Bundled Heuristic Classifier</Text>
+      </View>
 
       {loading ? (
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color="#2563eb" />
+          <ActivityIndicator size="large" color="#3b82f6" />
         </View>
       ) : modelInfo ? (
-        <ScrollView style={styles.content}>
-          <View style={styles.infoCard}>
-            <Text style={styles.infoLabel}>Model Type</Text>
-            <Text style={styles.infoValue}>{modelInfo.type || 'Neural Network'}</Text>
-          </View>
-
-          <View style={styles.infoCard}>
-            <Text style={styles.infoLabel}>Accuracy</Text>
-            <Text style={styles.infoValue}>
-              {(modelInfo.accuracy * 100).toFixed(2)}%
-            </Text>
-          </View>
-
-          <View style={styles.infoCard}>
-            <Text style={styles.infoLabel}>Training Samples</Text>
-            <Text style={styles.infoValue}>{modelInfo.trainingSamples || 'N/A'}</Text>
-          </View>
-
-          <View style={styles.infoCard}>
-            <Text style={styles.infoLabel}>Last Updated</Text>
-            <Text style={styles.infoValue}>
-              {new Date(modelInfo.lastUpdated).toLocaleDateString()}
-            </Text>
-          </View>
-
-          {modelInfo.symptoms && modelInfo.symptoms.length > 0 && (
-            <View style={styles.section}>
-              <Text style={styles.sectionTitle}>Symptoms Monitored</Text>
-              {modelInfo.symptoms.map((symptom: string, index: number) => (
-                <View key={index} style={styles.symptomItem}>
-                  <Text style={styles.symptomText}>• {symptom}</Text>
-                </View>
-              ))}
+        <View style={styles.content}>
+          {[
+            { label: 'Model Type', value: modelInfo.type || 'Heuristic' },
+            {
+              label: 'Accuracy',
+              value:
+                modelInfo.accuracy && modelInfo.accuracy > 0
+                  ? `${(modelInfo.accuracy * 100).toFixed(1)}%`
+                  : 'See symptom-matching rules',
+            },
+            { label: 'Training Samples', value: modelInfo.trainingSamples || 'Rule-based' },
+            {
+              label: 'Last Updated',
+              value: modelInfo.lastUpdated
+                ? new Date(modelInfo.lastUpdated).toLocaleDateString()
+                : 'Bundled at build time',
+            },
+          ].map((item, idx) => (
+            <View key={idx} style={styles.infoCard}>
+              <Text style={styles.infoLabel}>{item.label.toUpperCase()}</Text>
+              <Text style={styles.infoValue}>{item.value}</Text>
             </View>
-          )}
+          ))}
 
           {modelInfo.diseases && modelInfo.diseases.length > 0 && (
             <View style={styles.section}>
-              <Text style={styles.sectionTitle}>Diseases Detected</Text>
-              {modelInfo.diseases.map((disease: string, index: number) => (
-                <View key={index} style={styles.diseaseItem}>
-                  <Text style={styles.diseaseText}>• {disease}</Text>
-                </View>
-              ))}
+              <Text style={styles.sectionTitle}>Diseases Classified</Text>
+              <View style={styles.tagContainer}>
+                {modelInfo.diseases.map((disease: string, idx: number) => (
+                  <View key={idx} style={styles.tag}>
+                    <Text style={styles.tagText}>{disease}</Text>
+                  </View>
+                ))}
+              </View>
+            </View>
+          )}
+
+          {modelInfo.symptoms && modelInfo.symptoms.length > 0 && (
+            <View style={styles.section}>
+              <Text style={styles.sectionTitle}>
+                Monitored Symptoms ({modelInfo.symptoms.length})
+              </Text>
+              <View style={styles.tagContainer}>
+                {modelInfo.symptoms.slice(0, 20).map((s: string, idx: number) => (
+                  <View key={idx} style={[styles.tag, styles.tagSymptom]}>
+                    <Text style={styles.tagTextSymptom}>{s}</Text>
+                  </View>
+                ))}
+                {modelInfo.symptoms.length > 20 && (
+                  <View style={[styles.tag, styles.tagSymptom]}>
+                    <Text style={styles.tagTextSymptom}>+{modelInfo.symptoms.length - 20} more</Text>
+                  </View>
+                )}
+              </View>
             </View>
           )}
 
           <TouchableOpacity style={styles.button} onPress={fetchModelInfo}>
-            <Text style={styles.buttonText}>Refresh</Text>
+            <Text style={styles.buttonText}>REFRESH MODEL INFO</Text>
           </TouchableOpacity>
-        </ScrollView>
+        </View>
       ) : (
         <View style={styles.emptyContainer}>
-          <Text style={styles.emptyText}>No model information available</Text>
+          <Text style={styles.emptyText}>No model information loaded.</Text>
+          <TouchableOpacity style={styles.button} onPress={fetchModelInfo}>
+            <Text style={styles.buttonText}>LOAD MODEL</Text>
+          </TouchableOpacity>
         </View>
       )}
-    </View>
+      <View style={{ height: 40 }} />
+    </ScrollView>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#f3f4f6',
-    paddingHorizontal: 12,
+  container: { flex: 1, backgroundColor: '#f8fafc' },
+  header: {
+    backgroundColor: '#ffffff',
+    paddingHorizontal: 20,
+    paddingVertical: 24,
+    borderBottomWidth: 1,
+    borderBottomColor: '#f1f5f9',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.05,
+    shadowRadius: 8,
+    elevation: 2,
   },
-  title: {
-    fontSize: 20,
-    fontWeight: '600',
-    color: '#1f2937',
-    marginVertical: 16,
-  },
-  loadingContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  content: {
-    flex: 1,
-  },
+  headerTitle: { fontSize: 24, fontWeight: '800', color: '#0f172a', letterSpacing: -0.5 },
+  headerSubtitle: { marginTop: 4, fontSize: 13, color: '#64748b', fontWeight: '500' },
+  loadingContainer: { padding: 60, alignItems: 'center' },
+  content: { padding: 16 },
   infoCard: {
-    backgroundColor: '#fff',
-    borderRadius: 8,
-    padding: 12,
-    marginBottom: 8,
+    backgroundColor: '#ffffff',
+    padding: 16,
+    borderRadius: 12,
+    marginBottom: 10,
+    shadowColor: '#64748b',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.06,
+    shadowRadius: 6,
+    elevation: 2,
   },
   infoLabel: {
-    fontSize: 12,
-    color: '#6b7280',
-    marginBottom: 4,
+    fontSize: 10,
+    fontWeight: '800',
+    color: '#94a3b8',
+    letterSpacing: 1,
+    marginBottom: 6,
   },
-  infoValue: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#2563eb',
-  },
+  infoValue: { fontSize: 16, fontWeight: '700', color: '#0f172a' },
   section: {
-    marginTop: 16,
-    marginBottom: 12,
-  },
-  sectionTitle: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#1f2937',
-    marginBottom: 8,
-  },
-  symptomItem: {
-    backgroundColor: '#fff',
-    borderRadius: 6,
-    padding: 8,
+    marginTop: 8,
     marginBottom: 4,
+    backgroundColor: '#ffffff',
+    padding: 16,
+    borderRadius: 12,
+    shadowColor: '#64748b',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.06,
+    shadowRadius: 6,
+    elevation: 2,
   },
-  symptomText: {
-    fontSize: 13,
-    color: '#4b5563',
-  },
-  diseaseItem: {
-    backgroundColor: '#fff',
-    borderRadius: 6,
-    padding: 8,
-    marginBottom: 4,
-  },
-  diseaseText: {
-    fontSize: 13,
-    color: '#4b5563',
-  },
-  emptyContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  emptyText: {
-    fontSize: 16,
-    color: '#6b7280',
-  },
-  button: {
-    backgroundColor: '#2563eb',
+  sectionTitle: { fontSize: 13, fontWeight: '800', color: '#0f172a', marginBottom: 12, letterSpacing: 0.5 },
+  tagContainer: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  tag: {
+    backgroundColor: '#dbeafe',
+    paddingHorizontal: 10,
+    paddingVertical: 5,
     borderRadius: 8,
-    padding: 14,
+  },
+  tagText: { color: '#1d4ed8', fontSize: 12, fontWeight: '700' },
+  tagSymptom: { backgroundColor: '#f1f5f9' },
+  tagTextSymptom: { color: '#475569', fontSize: 12, fontWeight: '600' },
+  emptyContainer: { flex: 1, alignItems: 'center', paddingVertical: 80 },
+  emptyText: { fontSize: 15, color: '#64748b', marginBottom: 20, fontWeight: '500' },
+  button: {
+    marginTop: 20,
+    marginHorizontal: 16,
+    paddingVertical: 14,
+    backgroundColor: '#0f172a',
+    borderRadius: 12,
     alignItems: 'center',
-    marginVertical: 16,
   },
-  buttonText: {
-    color: '#fff',
-    fontSize: 16,
-    fontWeight: '600',
-  },
+  buttonText: { color: '#ffffff', fontWeight: '800', letterSpacing: 1, fontSize: 13 },
 });
 
 export default ModelScreen;
+
+

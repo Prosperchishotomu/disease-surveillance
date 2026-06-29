@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: rural-health-ai-backend
+    env: node
+    # Since our repo contains multiple folders, point to the backend directory
+    rootDir: surveillance-module/backend
+    # Run the seed script to populate the database with demo data, then start the server
+    buildCommand: npm install && node src/seed.js
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: CHW_PASSCODE
+        value: 2026
+      # Add CORS allowed origins (useful when you get your Vercel URL later)
+      - key: CORS_ORIGIN
+        value: "*"

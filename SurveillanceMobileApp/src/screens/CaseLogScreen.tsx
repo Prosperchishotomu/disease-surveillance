@@ -46,10 +46,11 @@ const CaseLogScreen: React.FC = () => {
   const selectedFacility =
     facilities.find((facility) => facility.id === selectedFacilityId) || facilities[0];
 
-  useEffect(() => {
-    fetchCases();
-    loadFacilities(DEFAULT_LOCATION);
-  }, []);
+  const loadFacilities = async (location = userLocation) => {
+    const data = await apiClient.getNearbyFacilities(location, 6);
+    setFacilities(data);
+    setSelectedFacilityId(data[0]?.id || null);
+  };
 
   useEffect(() => {
     const load = setTimeout(async () => {
@@ -62,12 +63,6 @@ const CaseLogScreen: React.FC = () => {
     }, 180);
     return () => clearTimeout(load);
   }, [symptomText]);
-
-  const loadFacilities = async (location = userLocation) => {
-    const data = await apiClient.getNearbyFacilities(location, 6);
-    setFacilities(data);
-    setSelectedFacilityId(data[0]?.id || null);
-  };
 
   const addSymptom = (symptom: any) => {
     const key = symptom.key || symptom.normalized || symptom.label || symptom;
@@ -86,7 +81,11 @@ const CaseLogScreen: React.FC = () => {
       Alert.alert('Symptoms required', 'Add at least one symptom before prediction.');
       return null;
     }
-    const result = await apiClient.predictDisease(selectedSymptoms, severity);
+    const result = await apiClient.predictDisease(selectedSymptoms, severity, {
+      userLocation,
+      source: 'mobile-prediction-preview',
+      logCase: false,
+    });
     setPrediction(result);
     return result;
   };
@@ -108,6 +107,12 @@ const CaseLogScreen: React.FC = () => {
         symptoms: selectedSymptoms,
         notes,
         selectedFacility,
+        prediction: {
+          confidence: result?.confidence || null,
+          symptoms: result?.inputSymptoms || selectedSymptoms,
+          corrections: result?.corrections || [],
+          topPredictions: result?.topPredictions || [],
+        },
         reportStandard: {
           format: 'IDSR-compatible minimum case notification',
           reporterRole: 'logged-in mobile user',
@@ -177,11 +182,13 @@ const CaseLogScreen: React.FC = () => {
           <Text style={styles.headerTitle}>Case Reports</Text>
           <Text style={styles.headerSub}>IDSR-ready mobile notification</Text>
         </View>
-        <Text style={styles.caseCount}>{cases?.length || 0}</Text>
+        <View style={styles.caseBadge}>
+          <Text style={styles.caseCount}>{cases?.length || 0}</Text>
+        </View>
       </View>
 
       <View style={styles.panel}>
-        <Text style={styles.sectionTitle}>Symptoms</Text>
+        <Text style={styles.sectionTitle}>SYMPTOMS & OBSERVATIONS</Text>
         <TextInput
           value={symptomText}
           onChangeText={setSymptomText}
@@ -209,14 +216,14 @@ const CaseLogScreen: React.FC = () => {
               style={styles.selectedChip}
               onPress={() => removeSymptom(symptom)}
             >
-              <Text style={styles.selectedChipText}>{formatSymptom(symptom)} x</Text>
+              <Text style={styles.selectedChipText}>{formatSymptom(symptom)} ✕</Text>
             </TouchableOpacity>
           ))}
         </View>
       </View>
 
       <View style={styles.panel}>
-        <Text style={styles.sectionTitle}>Severity</Text>
+        <Text style={styles.sectionTitle}>SEVERITY LEVEL</Text>
         <View style={styles.segmented}>
           {(['Low', 'Medium', 'High'] as Severity[]).map((item) => (
             <TouchableOpacity
@@ -234,9 +241,9 @@ const CaseLogScreen: React.FC = () => {
 
       <View style={styles.panel}>
         <View style={styles.rowBetween}>
-          <Text style={styles.sectionTitle}>User Location</Text>
+          <Text style={styles.sectionTitle}>LOCATION OVERRIDE</Text>
           <TouchableOpacity onPress={() => loadFacilities()} style={styles.smallButton}>
-            <Text style={styles.smallButtonText}>Find Clinics</Text>
+            <Text style={styles.smallButtonText}>FIND CLINICS</Text>
           </TouchableOpacity>
         </View>
         <View style={styles.locationGrid}>
@@ -245,18 +252,22 @@ const CaseLogScreen: React.FC = () => {
             onChangeText={setLatitude}
             keyboardType="numeric"
             style={styles.inputHalf}
+            placeholder="Latitude"
+            placeholderTextColor="#9ca3af"
           />
           <TextInput
             value={longitude}
             onChangeText={setLongitude}
             keyboardType="numeric"
             style={styles.inputHalf}
+            placeholder="Longitude"
+            placeholderTextColor="#9ca3af"
           />
         </View>
       </View>
 
       <View style={styles.panel}>
-        <Text style={styles.sectionTitle}>Nearest Facilities And Routes</Text>
+        <Text style={styles.sectionTitle}>REFERRAL FACILITY</Text>
         {facilities.map((facility) => (
           <TouchableOpacity
             key={facility.id}
@@ -271,7 +282,7 @@ const CaseLogScreen: React.FC = () => {
               <Text style={styles.distance}>{facility.distanceKm ?? 0} km</Text>
             </View>
             <Text style={styles.facilityMeta}>
-              {facility.type} - {facility.region}
+              {facility.type} • {facility.region}
             </Text>
             {(facility.offlineRoute?.steps || []).slice(0, 2).map((step: string, index: number) => (
               <Text key={index} style={styles.routeStep}>
@@ -284,18 +295,18 @@ const CaseLogScreen: React.FC = () => {
           <TextInput
             value={newFacilityName}
             onChangeText={setNewFacilityName}
-            placeholder="Add another medical facility"
+            placeholder="Add unlisted facility..."
             placeholderTextColor="#9ca3af"
             style={[styles.input, styles.addFacilityInput]}
           />
           <TouchableOpacity style={styles.addFacilityButton} onPress={addPendingFacility}>
-            <Text style={styles.addFacilityButtonText}>Add</Text>
+            <Text style={styles.addFacilityButtonText}>ADD</Text>
           </TouchableOpacity>
         </View>
       </View>
 
       <View style={styles.panel}>
-        <Text style={styles.sectionTitle}>Clinical Notes</Text>
+        <Text style={styles.sectionTitle}>CLINICAL NOTES</Text>
         <TextInput
           value={notes}
           onChangeText={setNotes}
@@ -305,31 +316,31 @@ const CaseLogScreen: React.FC = () => {
           maxLength={300}
           style={[styles.input, styles.notes]}
         />
+        
+        {/* Prediction Display (Confidence hidden) */}
         {prediction && (
           <View style={styles.predictionBox}>
+            <Text style={styles.predictionLabel}>PREDICTED PATHOLOGY</Text>
             <Text style={styles.predictionTitle}>
-              Possible disease: {prediction.predictedDisease}
-            </Text>
-            <Text style={styles.predictionMeta}>
-              Confidence:{' '}
-              {Math.round((prediction.confidence || 0) * (prediction.confidence <= 1 ? 100 : 1))}%
+              {prediction.predictedDisease}
             </Text>
           </View>
         )}
+
         <View style={styles.actionRow}>
           <TouchableOpacity style={styles.secondaryButton} onPress={runPrediction}>
-            <Text style={styles.secondaryButtonText}>Predict</Text>
+            <Text style={styles.secondaryButtonText}>PREDICT</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.primaryButton} onPress={submitCase} disabled={submitting}>
             <Text style={styles.primaryButtonText}>
-              {submitting ? 'Saving...' : 'Submit Report'}
+              {submitting ? 'SAVING...' : 'SUBMIT REPORT'}
             </Text>
           </TouchableOpacity>
         </View>
       </View>
 
       <View style={styles.panel}>
-        <Text style={styles.sectionTitle}>Recent Reports</Text>
+        <Text style={styles.sectionTitle}>RECENT REPORTS</Text>
         {loading ? (
           <ActivityIndicator size="small" color="#2563eb" />
         ) : cases && cases.length > 0 ? (
@@ -338,95 +349,117 @@ const CaseLogScreen: React.FC = () => {
             .reverse()
             .map((caseItem: any, index: number) => (
               <View key={caseItem.id || index} style={styles.reportRow}>
-                <Text style={styles.reportTitle}>
-                  {caseItem.disease || caseItem.predictedDisease}
-                </Text>
-                <Text style={styles.reportMeta}>
-                  {caseItem.clinicName || caseItem.region || 'Pending sync'} - {caseItem.severity}
-                </Text>
+                <View>
+                  <Text style={styles.reportTitle}>
+                    {caseItem.disease || caseItem.predictedDisease}
+                  </Text>
+                  <Text style={styles.reportMeta}>
+                    {caseItem.clinicName || caseItem.region || 'Pending sync'}
+                  </Text>
+                </View>
+                <View style={[styles.severityBadge, { backgroundColor: caseItem.severity === 'High' ? '#fee2e2' : caseItem.severity === 'Medium' ? '#fef3c7' : '#dcfce7' }]}>
+                  <Text style={[styles.severityText, { color: caseItem.severity === 'High' ? '#dc2626' : caseItem.severity === 'Medium' ? '#d97706' : '#166534' }]}>
+                    {caseItem.severity}
+                  </Text>
+                </View>
               </View>
             ))
         ) : (
           <Text style={styles.emptyText}>No cases recorded yet.</Text>
         )}
       </View>
+      <View style={{ height: 40 }} />
     </ScrollView>
   );
 };
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#eef2f7' },
+  container: { flex: 1, backgroundColor: '#f8fafc' },
   header: {
-    backgroundColor: '#fff',
-    padding: 16,
+    backgroundColor: '#ffffff',
+    paddingHorizontal: 20,
+    paddingVertical: 24,
     borderBottomWidth: 1,
-    borderBottomColor: '#dbe3ef',
+    borderBottomColor: '#f1f5f9',
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.05,
+    shadowRadius: 8,
+    elevation: 2,
+    zIndex: 10,
   },
-  headerTitle: { fontSize: 20, fontWeight: '700', color: '#172033' },
-  headerSub: { marginTop: 3, fontSize: 12, color: '#64748b' },
-  caseCount: {
-    minWidth: 42,
-    textAlign: 'center',
-    borderRadius: 8,
+  headerTitle: { fontSize: 24, fontWeight: '800', color: '#0f172a', letterSpacing: -0.5 },
+  headerSub: { marginTop: 4, fontSize: 13, color: '#64748b', fontWeight: '500' },
+  caseBadge: {
+    backgroundColor: '#eff6ff',
+    paddingHorizontal: 16,
     paddingVertical: 8,
-    backgroundColor: '#2563eb',
-    color: '#fff',
-    fontWeight: '700',
+    borderRadius: 12,
+  },
+  caseCount: {
+    fontSize: 18,
+    color: '#2563eb',
+    fontWeight: '800',
   },
   panel: {
-    marginHorizontal: 12,
-    marginTop: 12,
-    padding: 12,
-    backgroundColor: '#fff',
-    borderRadius: 8,
+    marginHorizontal: 16,
+    marginTop: 16,
+    padding: 20,
+    backgroundColor: '#ffffff',
+    borderRadius: 16,
+    shadowColor: '#64748b',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.08,
+    shadowRadius: 12,
+    elevation: 3,
+  },
+  sectionTitle: { fontSize: 11, fontWeight: '700', color: '#94a3b8', letterSpacing: 1.2, marginBottom: 12 },
+  input: {
+    minHeight: 48,
     borderWidth: 1,
     borderColor: '#e2e8f0',
+    borderRadius: 12,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    color: '#0f172a',
+    backgroundColor: '#f8fafc',
+    fontSize: 15,
   },
-  sectionTitle: { fontSize: 15, fontWeight: '700', color: '#172033', marginBottom: 10 },
-  input: {
-    minHeight: 44,
-    borderWidth: 1,
-    borderColor: '#cbd5e1',
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    color: '#111827',
-    backgroundColor: '#fff',
-  },
-  suggestionWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 10 },
+  suggestionWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12 },
   suggestionChip: {
     borderRadius: 8,
     borderWidth: 1,
     borderColor: '#bfdbfe',
     backgroundColor: '#eff6ff',
-    paddingHorizontal: 10,
+    paddingHorizontal: 12,
     paddingVertical: 8,
   },
-  suggestionText: { color: '#1d4ed8', fontSize: 13, textTransform: 'capitalize' },
-  chipWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 10, minHeight: 8 },
+  suggestionText: { color: '#1d4ed8', fontSize: 13, fontWeight: '600', textTransform: 'capitalize' },
+  chipWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12, minHeight: 8 },
   selectedChip: {
     borderRadius: 8,
-    backgroundColor: '#0f766e',
-    paddingHorizontal: 10,
+    backgroundColor: '#0f172a',
+    paddingHorizontal: 12,
     paddingVertical: 8,
   },
-  selectedChipText: { color: '#fff', fontSize: 13, textTransform: 'capitalize' },
+  selectedChipText: { color: '#ffffff', fontSize: 13, fontWeight: '600', textTransform: 'capitalize' },
   segmented: { flexDirection: 'row', gap: 8 },
   segment: {
     flex: 1,
-    minHeight: 42,
-    borderRadius: 8,
+    minHeight: 46,
+    borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#cbd5e1',
+    borderColor: '#e2e8f0',
+    backgroundColor: '#f8fafc',
     alignItems: 'center',
     justifyContent: 'center',
   },
   segmentActive: { backgroundColor: '#2563eb', borderColor: '#2563eb' },
-  segmentText: { color: '#334155', fontWeight: '600' },
-  segmentTextActive: { color: '#fff' },
+  segmentText: { color: '#64748b', fontWeight: '600', fontSize: 14 },
+  segmentTextActive: { color: '#ffffff' },
   rowBetween: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -435,80 +468,90 @@ const styles = StyleSheet.create({
   },
   smallButton: {
     borderRadius: 8,
-    backgroundColor: '#0f766e',
-    paddingHorizontal: 10,
-    paddingVertical: 8,
+    backgroundColor: '#f1f5f9',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
   },
-  smallButtonText: { color: '#fff', fontWeight: '700', fontSize: 12 },
-  locationGrid: { flexDirection: 'row', gap: 8 },
+  smallButtonText: { color: '#475569', fontWeight: '700', fontSize: 11, letterSpacing: 0.5 },
+  locationGrid: { flexDirection: 'row', gap: 12, marginTop: 12 },
   inputHalf: {
     flex: 1,
-    minHeight: 44,
+    minHeight: 48,
     borderWidth: 1,
-    borderColor: '#cbd5e1',
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    color: '#111827',
+    borderColor: '#e2e8f0',
+    borderRadius: 12,
+    paddingHorizontal: 16,
+    color: '#0f172a',
+    backgroundColor: '#f8fafc',
   },
   facilityCard: {
     borderWidth: 1,
-    borderColor: '#dbe3ef',
-    borderRadius: 8,
-    padding: 10,
-    marginBottom: 8,
-    backgroundColor: '#f8fafc',
+    borderColor: '#e2e8f0',
+    borderRadius: 12,
+    padding: 16,
+    marginBottom: 12,
+    backgroundColor: '#ffffff',
   },
-  facilitySelected: { borderColor: '#2563eb', backgroundColor: '#eff6ff' },
-  facilityName: { flex: 1, fontSize: 14, fontWeight: '700', color: '#172033' },
-  distance: { fontSize: 12, color: '#2563eb', fontWeight: '700' },
-  facilityMeta: { marginTop: 4, color: '#64748b', fontSize: 12 },
-  routeStep: { marginTop: 6, color: '#475569', fontSize: 12, lineHeight: 17 },
-  addFacilityRow: { flexDirection: 'row', gap: 8, marginTop: 4 },
+  facilitySelected: { borderColor: '#3b82f6', backgroundColor: '#eff6ff', borderWidth: 1.5 },
+  facilityName: { flex: 1, fontSize: 15, fontWeight: '700', color: '#0f172a' },
+  distance: { fontSize: 13, color: '#3b82f6', fontWeight: '800' },
+  facilityMeta: { marginTop: 4, color: '#64748b', fontSize: 13 },
+  routeStep: { marginTop: 8, color: '#475569', fontSize: 13, lineHeight: 18 },
+  addFacilityRow: { flexDirection: 'row', gap: 10, marginTop: 4 },
   addFacilityInput: { flex: 1 },
   addFacilityButton: {
-    minWidth: 64,
-    borderRadius: 8,
-    backgroundColor: '#172033',
+    minWidth: 70,
+    borderRadius: 12,
+    backgroundColor: '#0f172a',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 12,
+    paddingHorizontal: 16,
   },
-  addFacilityButtonText: { color: '#fff', fontWeight: '700' },
-  notes: { minHeight: 92, textAlignVertical: 'top' },
+  addFacilityButtonText: { color: '#ffffff', fontWeight: '700', fontSize: 13, letterSpacing: 0.5 },
+  notes: { minHeight: 100, textAlignVertical: 'top' },
   predictionBox: {
-    marginTop: 10,
-    borderRadius: 8,
-    backgroundColor: '#ecfdf5',
+    marginTop: 16,
+    borderRadius: 12,
+    backgroundColor: '#f0fdf4',
     borderWidth: 1,
     borderColor: '#bbf7d0',
-    padding: 10,
+    padding: 16,
+    alignItems: 'center',
   },
-  predictionTitle: { color: '#065f46', fontWeight: '700' },
-  predictionMeta: { color: '#047857', marginTop: 4, fontSize: 12 },
-  actionRow: { flexDirection: 'row', gap: 8, marginTop: 12 },
+  predictionLabel: { color: '#166534', fontSize: 11, fontWeight: '700', letterSpacing: 1, marginBottom: 4 },
+  predictionTitle: { color: '#14532d', fontSize: 20, fontWeight: '800' },
+  actionRow: { flexDirection: 'row', gap: 12, marginTop: 20 },
   secondaryButton: {
     flex: 1,
-    minHeight: 46,
-    borderRadius: 8,
+    minHeight: 50,
+    borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#2563eb',
+    borderColor: '#cbd5e1',
+    backgroundColor: '#ffffff',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  secondaryButtonText: { color: '#2563eb', fontWeight: '700' },
+  secondaryButtonText: { color: '#475569', fontWeight: '700', letterSpacing: 0.5 },
   primaryButton: {
-    flex: 1.4,
-    minHeight: 46,
-    borderRadius: 8,
+    flex: 1.5,
+    minHeight: 50,
+    borderRadius: 12,
     backgroundColor: '#2563eb',
     alignItems: 'center',
     justifyContent: 'center',
+    shadowColor: '#2563eb',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 4,
   },
-  primaryButtonText: { color: '#fff', fontWeight: '700' },
-  reportRow: { borderTopWidth: 1, borderTopColor: '#eef2f7', paddingVertical: 10 },
-  reportTitle: { color: '#172033', fontWeight: '700' },
-  reportMeta: { color: '#64748b', marginTop: 3, fontSize: 12 },
-  emptyText: { color: '#64748b', fontSize: 13 },
+  primaryButtonText: { color: '#ffffff', fontWeight: '700', letterSpacing: 0.5 },
+  reportRow: { borderTopWidth: 1, borderTopColor: '#f1f5f9', paddingVertical: 14, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  reportTitle: { color: '#0f172a', fontWeight: '700', fontSize: 15 },
+  reportMeta: { color: '#64748b', marginTop: 4, fontSize: 13 },
+  severityBadge: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 6 },
+  severityText: { fontSize: 11, fontWeight: '700', letterSpacing: 0.5 },
+  emptyText: { color: '#64748b', fontSize: 14, textAlign: 'center', marginTop: 12 },
 });
 
 export default CaseLogScreen;

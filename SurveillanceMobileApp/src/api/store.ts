@@ -18,10 +18,7 @@ export const useDashboardStore = create<DashboardStore>((set) => ({
       const data = await apiClient.getDashboardData();
       set({ data, loading: false });
     } catch (error: any) {
-      set({
-        error: error.message || 'Failed to fetch dashboard',
-        loading: false,
-      });
+      set({ error: error.message || 'Failed to fetch dashboard', loading: false });
     }
   },
 }));
@@ -44,26 +41,17 @@ export const useCasesStore = create<CasesStore>((set) => ({
       const data = await apiClient.getCases();
       set({ cases: Array.isArray(data) ? data : [], loading: false });
     } catch (error: any) {
-      set({
-        error: error.message || 'Failed to fetch cases',
-        loading: false,
-      });
+      set({ error: error.message || 'Failed to fetch cases', loading: false });
     }
   },
   addCase: async (caseData) => {
     set({ loading: true, error: null });
     try {
       const newCase = await apiClient.logCase(caseData);
-      set((state) => ({
-        cases: [...state.cases, newCase],
-        loading: false,
-      }));
+      set((state) => ({ cases: [...state.cases, newCase], loading: false }));
     } catch (error: any) {
       const message = error.message || 'Failed to add case';
-      set({
-        error: message,
-        loading: false,
-      });
+      set({ error: message, loading: false });
       throw new Error(message);
     }
   },
@@ -83,7 +71,7 @@ export const useAlertsStore = create<AlertsStore>((set) => ({
     try {
       const data = await apiClient.getAlerts();
       set({ alerts: Array.isArray(data) ? data : [], loading: false });
-    } catch (error) {
+    } catch {
       set({ loading: false });
     }
   },

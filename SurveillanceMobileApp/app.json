@@ -1,10 +1,46 @@
 {
-  "name": "SurveillanceMobileApp",
-  "displayName": "Surveillance System",
-  "project": "surveillance_mobile",
-  "extra": {
-    "eas": {
-      "projectId": "1382da34-db80-4a31-8910-b3f4910a910c"
+  "expo": {
+    "name": "SurveillanceMobileApp",
+    "slug": "surveillancemobileapp",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#f3f4f6",
+      "resizeMode": "contain"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.chisvo.surveillancemobileapp"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./icon.png",
+        "backgroundColor": "#f3f4f6"
+      },
+      "package": "com.chisvo.surveillancemobileapp",
+      "versionCode": 1
+    },
+    "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "compileSdkVersion": 34,
+            "targetSdkVersion": 34,
+            "buildToolsVersion": "34.0.0"
+          }
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "796e00bd-3114-4ca6-84c4-0c0e11356c5e"
+      }
     }
   }
 }

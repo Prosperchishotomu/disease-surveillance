@@ -1,0 +1,9 @@
+# Ignore local Gradle build cache and temp files during EAS upload
+android/.gradle
+android/build
+android/app/build
+node_modules/android/.gradle
+node_modules/build
+**/*.lock
+**/.DS_Store
+!node_modules/@react-native/gradle-plugin/build

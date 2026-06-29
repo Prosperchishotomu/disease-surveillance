@@ -1,0 +1,86 @@
+/* Design System Variables - Premium Slate & Emerald Theme */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* HSL Tailored Color Palette */
+  --h-primary: 222;
+  --h-accent: 161;
+  --h-critical: 0;
+  --h-warning: 35;
+  --h-info: 210;
+
+  /* Color System */
+  --color-bg: hsl(var(--h-primary), 35%, 6%);
+  --color-surface: hsl(var(--h-primary), 24%, 10%);
+  --color-surface-2: hsl(var(--h-primary), 20%, 15%);
+  --color-surface-hover: hsl(var(--h-primary), 18%, 18%);
+  --color-border: hsla(0, 0%, 100%, 0.05);
+  --color-border-glowing: hsla(var(--h-accent), 75%, 50%, 0.15);
+  
+  /* Text colors */
+  --color-text-primary: hsl(var(--h-primary), 15%, 93%);
+  --color-text-muted: hsl(var(--h-primary), 12%, 60%);
+  --color-text-glow: hsl(var(--h-accent), 80%, 75%);
+
+  /* Status Colors */
+  --color-accent: hsl(var(--h-accent), 75%, 45%);
+  --color-accent-dark: hsl(var(--h-accent), 80%, 30%);
+  --color-accent-light: hsl(var(--h-accent), 75%, 55%);
+  
+  --color-critical: hsl(var(--h-critical), 75%, 50%);
+  --color-critical-dark: hsl(var(--h-critical), 80%, 35%);
+  
+  --color-warning: hsl(var(--h-warning), 85%, 55%);
+  --color-warning-dark: hsl(var(--h-warning), 85%, 40%);
+  
+  --color-ok: hsl(var(--h-accent), 75%, 45%);
+  --color-info: hsl(var(--h-info), 75%, 50%);
+
+  /* Severity Indicator Colors */
+  --color-severity-high: var(--color-critical);
+  --color-severity-medium: var(--color-warning);
+  --color-severity-low: var(--color-accent);
+
+  /* Typography */
+  --font-head: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Sizing */
+  --sidebar-width: 240px;
+  --sidebar-width-collapsed: 72px;
+  --topbar-height: 64px;
+
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --spacing-xs: 6px;
+  --spacing-sm: 12px;
+  --spacing-md: 20px;
+  --spacing-lg: 28px;
+  --spacing-xl: 40px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px hsla(0, 0%, 100%, 0.03);
+  --shadow-glow: 0 0 15px hsla(var(--h-accent), 75%, 45%, 0.15);
+  --shadow-glow-critical: 0 0 20px hsla(var(--h-critical), 75%, 50%, 0.2);
+
+  /* Glassmorphism Details */
+  --glass-bg: rgba(18, 21, 32, 0.75);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.05);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --glass-backdrop: blur(16px);
+
+  /* Z-index Scale */
+  --z-base: 1;
+  --z-sticky: 10;
+  --z-dropdown: 100;
+  --z-modal: 1000;
+  --z-tooltip: 1100;
+}

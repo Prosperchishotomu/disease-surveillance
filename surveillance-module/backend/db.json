@@ -1,0 +1,18 @@
+[
+  { "id": "case_seed_001", "disease": "Malaria", "region": "Chitindiva Region", "severity": "High", "timestamp": "2026-06-08T08:00:00.000Z" },
+  { "id": "case_seed_002", "disease": "Malaria", "region": "Chitindiva Region", "severity": "High", "timestamp": "2026-06-07T09:00:00.000Z" },
+  { "id": "case_seed_003", "disease": "Malaria", "region": "Chitindiva Region", "severity": "High", "timestamp": "2026-06-06T10:00:00.000Z" },
+  { "id": "case_seed_004", "disease": "Malaria", "region": "Chitindiva Region", "severity": "High", "timestamp": "2026-06-05T11:00:00.000Z" },
+  { "id": "case_seed_005", "disease": "Malaria", "region": "Chitindiva Region", "severity": "High", "timestamp": "2026-06-04T12:00:00.000Z" },
+  { "id": "case_seed_006", "disease": "Typhoid", "region": "Kazangarare Region", "severity": "High", "timestamp": "2026-06-08T07:30:00.000Z" },
+  { "id": "case_seed_007", "disease": "Typhoid", "region": "Kazangarare Region", "severity": "High", "timestamp": "2026-06-07T07:30:00.000Z" },
+  { "id": "case_seed_008", "disease": "Typhoid", "region": "Kazangarare Region", "severity": "High", "timestamp": "2026-06-06T07:30:00.000Z" },
+  { "id": "case_seed_009", "disease": "Influenza", "region": "Kebvunde Region", "severity": "Medium", "timestamp": "2026-06-08T14:00:00.000Z" },
+  { "id": "case_seed_010", "disease": "Diarrhoeal Disease", "region": "Hurungwe Central Region", "severity": "Medium", "timestamp": "2026-06-07T15:00:00.000Z" },
+  { "id": "case_seed_011", "disease": "Skin Infection", "region": "Kebvunde Region", "severity": "Low", "timestamp": "2026-06-06T16:00:00.000Z" },
+  { "id": "case_seed_012", "disease": "Pneumonia", "region": "Hurungwe Central Region", "severity": "High", "timestamp": "2026-06-05T17:00:00.000Z" },
+  { "id": "case_seed_013", "disease": "Influenza", "region": "Chitindiva Region", "severity": "Low", "timestamp": "2026-06-04T13:00:00.000Z" },
+  { "id": "case_seed_014", "disease": "Respiratory Infection", "region": "Kazangarare Region", "severity": "Medium", "timestamp": "2026-06-03T13:30:00.000Z" },
+  { "id": "case_seed_015", "disease": "Diarrhoeal Disease", "region": "Kebvunde Region", "severity": "Low", "timestamp": "2026-06-02T09:30:00.000Z" },
+  { "id": "case_seed_016", "disease": "Pneumonia", "region": "Hurungwe Central Region", "severity": "Medium", "timestamp": "2026-06-01T09:30:00.000Z" }
+]
